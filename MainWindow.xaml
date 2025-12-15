@@ -1,0 +1,130 @@
+﻿<Window x:Class="BackpackMathMod.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BackpackMathMod"
+        mc:Ignorable="d"
+        Title="BackPack" Height="600" Width="800">
+    
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верх панель: параметры -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Text="Задача о рюкзаке" FontSize="20" FontWeight="Bold" Margin="0,0,0,10"/>
+
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Вместимость рюкзака:" Width="150" VerticalAlignment="Center"/>
+                <TextBox Name="txtCapacity" Text="30" Width="100" Margin="5"/>
+                <Button Name="btnSolve" Content="Решить" Click="BtnSolve_Click" 
+                        Width="80" Margin="20,0,0,0" Background="LightBlue" FontWeight="Bold"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Сред часть-->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Лев колонка: добавление предметов -->
+            <StackPanel Grid.Column="0" Margin="0,0,5,0">
+                <TextBlock Text="Добавить предмет:" FontSize="16" FontWeight="Bold" Margin="0,0,0,5"/>
+
+                <!-- Форма добавления -->
+                <Border BorderBrush="Gray" BorderThickness="1" Padding="10" Margin="0,0,0,10">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <TextBlock Text="Вес:" Width="60" VerticalAlignment="Center"/>
+                            <TextBox Name="txtNewWeight" Text="1" Width="100" Margin="5"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <TextBlock Text="Ценность:" Width="60" VerticalAlignment="Center"/>
+                            <TextBox Name="txtNewValue" Text="5" Width="100" Margin="5"/>
+                        </StackPanel>
+
+                        <Button Name="btnAddItem" Content="Добавить предмет" 
+                                Click="BtnAddItem_Click" Background="LightGreen" Margin="0,5"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Список добавленных предметов -->
+                <TextBlock Text="Добавленные предметы:" FontSize="16" FontWeight="Bold" Margin="0,10,0,5"/>
+
+                <ListView Name="lvItems" Height="200">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="№" Width="40" DisplayMemberBinding="{Binding Index}"/>
+                            <GridViewColumn Header="Вес" Width="60" DisplayMemberBinding="{Binding Weight}"/>
+                            <GridViewColumn Header="Ценность" Width="80" DisplayMemberBinding="{Binding Value}"/>
+                            <GridViewColumn Header="Действия" Width="100">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="Удалить" Click="DeleteItem_Click" 
+                                                Tag="{Binding Index}" Margin="2" Padding="5,2"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+
+                <Button Name="btnClearAll" Content="Очистить все" Click="BtnClearAll_Click" 
+                        Margin="0,10,0,0" Background="LightCoral" Width="100"/>
+            </StackPanel>
+
+            <!--Прав колонка-->
+            <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                <TextBlock Text="Результаты:" FontSize="16" FontWeight="Bold" Margin="0,0,0,5"/>
+
+                <Border BorderBrush="Gray" BorderThickness="1" Padding="10" Margin="0,0,0,10">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                            <TextBlock Text="Максимальная ценность:" FontWeight="Bold"/>
+                            <TextBlock Name="txtResult" Text="0" Margin="10,0,0,0" 
+                                       Foreground="Blue" FontWeight="Bold" FontSize="16"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                            <TextBlock Text="Использовано веса:"/>
+                            <TextBlock Name="txtWeight" Text="0 / 0" Margin="10,0,0,0"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Предметов выбрано:"/>
+                            <TextBlock Name="txtCount" Text="0" Margin="10,0,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="Выбранные предметы:" Margin="0,10,0,5" FontWeight="Bold"/>
+                <ListView Name="lvSelected" Height="200">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="№" Width="40" DisplayMemberBinding="{Binding Index}"/>
+                            <GridViewColumn Header="Вес" Width="60" DisplayMemberBinding="{Binding Weight}"/>
+                            <GridViewColumn Header="Ценность" Width="80" DisplayMemberBinding="{Binding Value}"/>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+
+                <Button Name="btnLoadExample" Content="Загрузить пример" 
+                        Click="BtnLoadExample_Click" Margin="0,10,0,0" Background="LightYellow"/>
+            </StackPanel>
+        </Grid>
+
+        <!--Ниж часть инф -->
+        <StackPanel Grid.Row="2" Margin="0,10,0,0">
+            <TextBlock Name="txtInfo" Text="Добавьте предметы и нажмите 'Решить'" 
+                       Foreground="Gray" FontStyle="Italic"/>
+            <TextBlock Name="txtItemCount" Text="Предметов: 0" Margin="0,5,0,0"/>
+        </StackPanel>
+    </Grid>
+</Window>
